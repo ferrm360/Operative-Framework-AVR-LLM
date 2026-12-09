@@ -3,7 +3,7 @@ graph TB
 
   Def["Nivel 1: Definición del Entorno"]
 
-  subgraph N1["Nivel 1 — Entorno Experimental"]
+  subgraph N1["Nivel 1: Entorno Experimental"]
 
     Def --> Lang["Lenguajes de Programación"]
     Def --> Vuln["Vulnerabilidad de seguridad"]
@@ -70,7 +70,7 @@ graph TB
 
   end
 
-  subgraph N2["Nivel 2 — Benchmark"]
+  subgraph N2["Nivel 2: Benchmark"]
     Def2["Nivel 2: Selección del benchmark"]
     CONC --> Def2
     Def2 --> Bench["Benchmark"]
@@ -80,7 +80,7 @@ graph TB
     Comp --> BN3["Balance entre clases"]
   end
 
-  subgraph N3["Nivel 3 — Oráculos"]
+  subgraph N3["Nivel 3: Oráculos"]
     Def3["Nivel 3: Oráculos y herramientas de validación"]
     Bench --> Def3
     Def --> |"Lenguaje, vulnerabilidad y stack\ncondicionan los oráculos posibles"| Def3
@@ -96,7 +96,7 @@ graph TB
     Oracle --> O9["Sin oráculo claro · EP-3,7,17,25,26,29"]
   end
 
-  subgraph N4["Nivel 4 — Semántica de éxito"]
+  subgraph N4["Nivel 4: Semántica de éxito"]
     Def4["Nivel 4: Semántica de éxito"]
     O1 --> Def4
     O2 --> Def4
@@ -114,7 +114,7 @@ graph TB
     RepV --> Op["Overfitted Patch · EP-19"]
   end
 
-  subgraph N5["Nivel 5 — Métricas"]
+  subgraph N5["Nivel 5: Métricas"]
     Def5["Nivel 5: Familias de métricas de evaluación"]
     Pp --> Def5
     Cp --> Def5

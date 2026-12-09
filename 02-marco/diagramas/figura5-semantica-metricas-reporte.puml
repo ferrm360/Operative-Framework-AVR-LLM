@@ -1,6 +1,4 @@
 @startuml figura5-semantica-metricas-reporte-avr-en
-' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
-' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
 ' title Figure 5. Correspondence between success semantics, metric families and reporting rules
 hide stereotype
 
@@ -37,7 +35,7 @@ skinparam package {
 
 left to right direction
 
-' Zona semántica — D4 primero para acercarlo a E3
+' Zona semántica: D4 primero para acercarlo a E3
 together {
   rectangle "D4  Security\ncorrectness"    <<semantica>> as D4
   rectangle "D1  Verifiable\nrepair"     <<semantica>> as D1

@@ -1,6 +1,4 @@
 @startuml figura6-categorias-desmet-avr-en
-' Generado por 03_Marco-operativo/desmet/figura_categorias.py. No se edita a mano.
-' Para enviar a revista: comentar la linea 'title' (ver pie-de-figuras.md).
 ' title Figure 6. Importance of each framework node according to DESMET
 hide stereotype
 skinparam defaultFontName Helvetica

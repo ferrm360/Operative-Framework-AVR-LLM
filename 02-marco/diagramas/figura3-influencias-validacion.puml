@@ -1,6 +1,4 @@
 @startuml figura3-influencias-validacion-avr-en
-' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
-' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
 ' title Figure 3. Benchmark constraints on the oracle, the success semantics and the metrics
 hide stereotype
 
