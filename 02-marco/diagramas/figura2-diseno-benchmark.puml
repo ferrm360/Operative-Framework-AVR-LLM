@@ -1,0 +1,90 @@
+@startuml figura2-diseno-benchmark-avr-en
+' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
+' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
+' title Figure 2. Selection and characterization of the benchmark from the evaluation environment
+hide stereotype
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowFontSize 10
+skinparam ArrowColor #37474F
+skinparam PackageBorderColor #B0BEC5
+skinparam PackageBackgroundColor #FAFAFA
+
+skinparam rectangle {
+  BackgroundColor<<entorno>>     #E8F5E9
+  BorderColor<<entorno>>         #2E7D32
+  BackgroundColor<<benchmark>>   #E3F2FD
+  BorderColor<<benchmark>>       #1565C0
+  BackgroundColor<<control>>     #ECEFF1
+  BorderColor<<control>>         #546E7A
+  BackgroundColor<<oraculo>>     #FFF3E0
+  BorderColor<<oraculo>>         #E65100
+}
+
+left to right direction
+
+together {
+  rectangle "A1  Language"          <<entorno>> as A1
+  rectangle "A2  Target vulnerability"    <<entorno>> as A2
+  rectangle "A3  System type"   <<entorno>> as A3
+  rectangle "A4  Technical context"  <<entorno>> as A4
+  rectangle "A5  Input condition\nof the method"  <<entorno>> as A5
+}
+
+together {
+  rectangle "Compatibility\ncriteria" <<control>> as COMP
+}
+
+together {
+  rectangle "Existing\nbenchmark"          <<benchmark>> as BE
+  rectangle "Adapted /\nown benchmark"  <<benchmark>> as BP
+}
+
+together {
+  rectangle "B1  Nature\n(Synthetic / Real / Hybrid)" <<benchmark>> as B1
+  rectangle "B2  Methodological curation\n(Raw → Curated)"              <<benchmark>> as B2
+  rectangle "B3  Granularity"                             <<benchmark>> as B3
+  rectangle "B4  Executability"                   <<benchmark>> as B4
+  rectangle "B5  Identification and\ntraceability"           <<benchmark>> as B5
+  rectangle "B6  Composition"                              <<benchmark>> as B6
+  rectangle "B7  Exposure /\nmemorization"               <<benchmark>> as B7
+}
+
+rectangle "C1  Selected\noracle" <<oraculo>> as C1
+
+A1 --> COMP : fixes the language
+A2 --> COMP : fixes the target CWE
+A3 --> COMP : fixes the system context
+A4 --> COMP : fixes runtime, build and deps
+A5 --> COMP : fixes the localization, context\nand evidence given
+
+COMP --> BE : meets compatibility\nA1–A5 and CWE
+COMP --> BP : requires adapting\nor building
+
+BE --> B1 : classify nature
+BE --> B2 : classify curation
+BE --> B3 : characterize format
+BE --> B4 : verify build and PoC
+BE --> B5 : record version and hash
+BE --> B6 : characterize composition
+BE --> B7 : record exposure
+
+BP --> B1 : define nature
+BP --> B2 : define curation
+BP --> B3 : define format
+BP --> B4 : add tests and PoC
+BP --> B5 : record version and hash
+BP --> B6 : define composition
+BP --> B7 : document exposure
+
+B1 --> C1 : restricts interpretation\nof the verdict
+B2 --> C1 : restricts validation\nstrategy
+B3 --> C1 : defines oracle scope
+B4 --> C1 : defines executable oracles
+B5 --> C1 : enables oracle\ntraceability
+B6 --> C1 : conditions coverage\nand stratification
+B7 --> C1 : limits generalization
+
+
+@enduml

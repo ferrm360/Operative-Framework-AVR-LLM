@@ -1,0 +1,86 @@
+@startuml figura3-influencias-validacion-avr-en
+' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
+' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
+' title Figure 3. Benchmark constraints on the oracle, the success semantics and the metrics
+hide stereotype
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowFontSize 10
+skinparam ArrowColor #37474F
+skinparam PackageBorderColor #B0BEC5
+skinparam PackageBackgroundColor #FAFAFA
+
+skinparam rectangle {
+  BackgroundColor<<benchmark>>   #E3F2FD
+  BorderColor<<benchmark>>       #1565C0
+  BackgroundColor<<oraculo>>     #FFF3E0
+  BorderColor<<oraculo>>         #E65100
+  BackgroundColor<<semantica>>   #FCE4EC
+  BorderColor<<semantica>>       #880E4F
+  BackgroundColor<<metrica>>     #F3E5F5
+  BorderColor<<metrica>>         #4A148C
+}
+
+left to right direction
+
+together {
+  rectangle "B1  Benchmark\nnature"       <<benchmark>> as B1
+  rectangle "B2  Methodological\ncuration"                        <<benchmark>> as B2
+  rectangle "B3  Granularity"                    <<benchmark>> as B3
+  rectangle "B4  Executability"          <<benchmark>> as B4
+  rectangle "B5  Identification and\ntraceability"  <<benchmark>> as B5
+  rectangle "B6  Composition"                     <<benchmark>> as B6
+  rectangle "B7  Exposure /\nmemorization"      <<benchmark>> as B7
+}
+
+together {
+  rectangle "C1  Selected\noracle"       <<oraculo>> as C1
+  rectangle "C2  Dynamic oracle"            <<oraculo>> as C2
+  rectangle "C3  Static oracle"            <<oraculo>> as C3
+  rectangle "C4  Reference oracle"       <<oraculo>> as C4
+  rectangle "C5  Composite oracle"           <<oraculo>> as C5
+  rectangle "C6  Coverage, scope\nand traceability"   <<oraculo>> as C6
+}
+
+together {
+  rectangle "D1  Verifiable\nrepair"     <<semantica>> as D1
+  rectangle "D2  Functional and security\nnon-regression"                <<semantica>> as D2
+  rectangle "D3  Security\nplausibility" <<semantica>> as D3
+  rectangle "D4  Security\ncorrectness"    <<semantica>> as D4
+  rectangle "E3  Strict correctness"         <<metrica>>   as E3
+  rectangle "E6  Top-k and ranking\n(correct@k / plausible@k)"    <<metrica>>   as E6
+}
+
+' Benchmark → Oráculos
+B1 --> C1 : restricts interpretation\nof the verdict
+B2 --> C5 : raw or filtered curation\nrequires a complementary source
+B2 --> C4 : raw or filtered curation\nrestricts exclusive use of C4
+B2 --> C6 : curated benchmark requires\nreproducible coverage
+B3 --> C1 : granularity restricts\noracle scope
+B3 -[#CC0000,dashed]-> C2 : snippet excludes C2\nas primary oracle
+B4 --> C1 : includes or excludes execution
+B4 --> C2 : executable with PoC\nenables C2
+B4 --> C3 : non-executable or buildable\nenables C3
+B5 --> C4 : verifiable patch\nenables C4
+B6 --> C5 : high complexity or\nmultiple CWEs requires C5
+B7 --> C5 : control exposure
+B7 --> E6  : report by exposure
+
+' Oráculos → Semántica
+C1 --> D1 : defines the D\nevidence rule
+C2 --> D2 : executes non-regression
+C3 --> D1 : proves unreachability\n(modeled scope)
+C3 --> D3 : detects partial mitigation
+C4 --> D3 : agreement with\nreference patch
+C5 --> D2 : combines security and function
+C6 --> D4 : documented C6 + D1/D2\nallows evaluating D4
+
+' Semántica → Métricas
+D1 --> D4 : necessary for D4
+D2 --> D4 : necessary for D4
+D3 -[#CC0000,dashed]-> D4 : does not imply D4
+D4 --> E3 : basis of the\ncorrectness indicator
+
+
+@enduml

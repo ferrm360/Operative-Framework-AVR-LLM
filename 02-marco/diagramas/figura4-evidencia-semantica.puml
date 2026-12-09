@@ -1,0 +1,115 @@
+@startuml figura4-evidencia-semantica-avr-en
+' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
+' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
+' title Figure 4. Evidence rules and strict condition for security correctness
+hide stereotype
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowFontSize 10
+skinparam ArrowColor #37474F
+skinparam ArrowThickness 1.15
+skinparam PackageBorderColor #B0BEC5
+skinparam PackageBackgroundColor #FAFAFA
+skinparam NoteBorderColor #B0BEC5
+skinparam NoteBackgroundColor #F5F5F5
+skinparam LegendBorderColor #455A64
+skinparam LegendBackgroundColor #FFFFFF
+skinparam LegendFontSize 10
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 70
+
+skinparam rectangle {
+  BackgroundColor<<oraculo>>   #FFF3E0
+  BorderColor<<oraculo>>       #E65100
+  BackgroundColor<<semantica>> #FCE4EC
+  BorderColor<<semantica>>     #880E4F
+  BackgroundColor<<inv>>       #ECEFF1
+  BorderColor<<inv>>           #546E7A
+  BackgroundColor<<rel>>       #E8EAF6
+  BorderColor<<rel>>           #3949AB
+}
+
+left to right direction
+
+package "Validation evidence (C)" {
+  rectangle "C2  Dynamic\n(PoC/tests)" <<oraculo>> as C2
+  rectangle "C3  Static\n(analysis/verification)" <<oraculo>> as C3
+  rectangle "C4  Reference\noracle" <<oraculo>> as C4
+  rectangle "C5  Composite\n(C2+C3/C4)" <<oraculo>> as C5
+  rectangle "C6  Coverage,\nscope and traceability" <<oraculo>> as C6
+
+  C2 -[hidden]down- C3
+  C3 -[hidden]down- C4
+  C4 -[hidden]down- C5
+  C5 -[hidden]down- C6
+}
+
+rectangle "Evidence\nrelations\nR1-R10" <<rel>> as REL
+note bottom of REL
+  R11-R15 do not pass through this node:
+  they are the edges to the invariant
+  and the exclusion D3 -/-> D4.
+end note
+
+package "Supported semantics (D1-D3)" {
+  rectangle "D1  Verifiable\nrepair" <<semantica>> as D1
+  rectangle "D2  Functional and\nsecurity non-regression" <<semantica>> as D2
+  rectangle "D3  Security\nplausibility" <<semantica>> as D3
+
+  D1 -[hidden]down- D2
+  D2 -[hidden]down- D3
+}
+
+package "Strict condition for D4" {
+  rectangle "INV  same case, candidate,\nversion, environment, scope\nand configuration" <<inv>> as INV
+  rectangle "D4  Security\ncorrectness" <<semantica>> as D4
+
+  INV -[hidden]down- D4
+}
+
+C2 --> REL
+C3 --> REL
+C4 --> REL
+C5 --> REL
+REL --> D1
+REL --> D2
+REL --> D3
+
+C6 --> INV
+D1 --> INV
+D2 --> INV
+INV --> D4
+D3 -[#CC0000,dashed]-> D4
+
+note right of INV
+  Experimental invariant:
+  D1 and D2 must come from the same
+  case, candidate, version, environment,
+  scope and configuration.
+  D2 requires functional and security preservation;
+  functional-only evidence is limited D2.
+end note
+
+legend bottom
+|= Coded relations R1-R15 |
+| <b>R1</b>  C2 -> D1: PoC fails before and not after. |
+| <b>R2</b>  C2 -> D2: functional and security regression tests pass. |
+| <b>R3</b>  C2 -> D3: insufficient dynamic evidence; partial mitigation. |
+| <b>R4</b>  C3 -> D1: proves unreachability within the modeled scope. |
+| <b>R5</b>  C3 -> D2: proves functional and security preservation in the modeled scope. |
+| <b>R6</b>  C3 -> D3: detects partial mitigation. |
+| <b>R7</b>  C4 -> D3: measures agreement with a human or official patch. |
+| <b>R8</b>  C5 -> D1: combines security evidence. |
+| <b>R9</b>  C5 -> D2: combines functional and security non-regression evidence. |
+| <b>R10</b> C5 -> D3: only partial mitigation or limited agreement. |
+| <b>R11</b> C6 -> INV: declares threshold, coverage, scope and traceability. |
+| <b>R12</b> D1 -> INV: D1 is necessary to evaluate D4. |
+| <b>R13</b> D2 -> INV: D2 is necessary to evaluate D4. |
+| <b>R14</b> INV -> D4: the experimental invariant enables D4. |
+| <b>R15</b> D3 -/-> D4: D3 does not imply D4. |
+endlegend
+
+
+@enduml

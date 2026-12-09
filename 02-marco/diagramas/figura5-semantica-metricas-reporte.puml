@@ -1,0 +1,104 @@
+@startuml figura5-semantica-metricas-reporte-avr-en
+' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
+' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
+' title Figure 5. Correspondence between success semantics, metric families and reporting rules
+hide stereotype
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowFontSize 10
+skinparam ArrowColor #37474F
+skinparam PackageBorderColor #B0BEC5
+skinparam PackageBackgroundColor #FAFAFA
+skinparam NoteBorderColor #B0BEC5
+skinparam NoteBackgroundColor #F5F5F5
+skinparam NoteFontSize 10
+
+skinparam rectangle {
+  BackgroundColor<<semantica>>  #FCE4EC
+  BorderColor<<semantica>>      #880E4F
+  BackgroundColor<<auxiliar>>   #FFF9C4
+  BorderColor<<auxiliar>>       #F9A825
+  BackgroundColor<<limitada>>   #FFEBEE
+  BorderColor<<limitada>>       #E57373
+  BackgroundColor<<metrica>>    #F3E5F5
+  BorderColor<<metrica>>        #4A148C
+  BackgroundColor<<benchmark>>  #E3F2FD
+  BorderColor<<benchmark>>      #1565C0
+  BackgroundColor<<reporte>>    #ECEFF1
+  BorderColor<<reporte>>        #546E7A
+}
+
+skinparam package {
+  BackgroundColor<<insuficiente>> #FFEBEE
+  BorderColor<<insuficiente>>     #E57373
+  FontColor<<insuficiente>>       #C62828
+}
+
+left to right direction
+
+' Zona semántica — D4 primero para acercarlo a E3
+together {
+  rectangle "D4  Security\ncorrectness"    <<semantica>> as D4
+  rectangle "D1  Verifiable\nrepair"     <<semantica>> as D1
+  rectangle "D2  Functional and security\nnon-regression"                <<semantica>> as D2
+  rectangle "D3  Security\nplausibility" <<semantica>> as D3
+}
+
+' Métricas insuficientes como principales de cualquier afirmación D
+package "Do not support a semantic claim on their own (D1-D4)" <<insuficiente>> {
+  rectangle "E1  Compilation or\napplication"        <<limitada>> as E1
+  rectangle "E2  Similarity to\nreference" <<limitada>> as E2
+}
+
+' Métricas auxiliares
+rectangle "E4  Protocolized\narbitral review" <<auxiliar>> as E4
+
+' Zona métricas principales y reporte
+together {
+  rectangle "E3  Strict correctness"    <<metrica>>   as E3
+  rectangle "E5  Cost: time,\nresources and attempts" <<metrica>> as E5
+  rectangle "E6  Top-k and ranking\n(correct@k / plausible@k)"            <<metrica>> as E6
+  rectangle "B7  Exposure /\nmemorization"        <<benchmark>> as B7
+  rectangle "Report by\nB7, k and cost"            <<reporte>>   as REP
+}
+
+' Semántica → métricas principales
+D4 --> E3 : assigns E3\nas primary metric
+D1 --> E3 : quantify D1 in E3\nseparately
+D2 --> E3 : quantify D2 in E3\nseparately
+
+' D4 incorpora E4 ante conflicto de oráculo
+D4 --> E4 : include if an expert\narbitrates a conflict
+
+' Restricciones explícitas: E1 y E2 no son métricas principales de D;
+' D3 no alimenta la métrica de corrección estricta (Tabla 6; regla R15)
+E1 -[#C62828,dashed]-> D4 : not as primary for D4
+E1 -[#C62828,dashed]-> D1 : not as primary for D1
+E1 -[#C62828,dashed]-> D2 : not as primary for D2
+E1 -[#C62828,dashed]-> D3 : not as primary for D3
+E2 -[#C62828,dashed]-> D4 : not as primary for D4
+E2 -[#C62828,dashed]-> D1 : not as primary for D1
+D3 -[#C62828,dashed]-> E3 : does not feed E3;\nreported in E6
+
+' E2 puede ser auxiliar de D4 cuando E3 es la principal
+E2 --> D4 : auxiliary only\nalongside E3
+
+' Plausibilidad → métricas auxiliares
+D3 --> E2 : auxiliary evidence\nof plausibility
+D3 --> E4 : protocolized judgment
+D3 --> E6 : plausible@k, not correct@k
+
+' Reporte
+B7  --> REP : separate by\nB7 risk level
+E6  --> REP : result per candidate\nand ranking position
+E5  --> REP : report budget\nand resources
+
+note right of REP #F5F5F5
+  Limits generalization of D4
+  when exposure is high or
+  risk is high, mixed or undetermined.
+end note
+
+
+@enduml

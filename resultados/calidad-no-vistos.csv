@@ -1,0 +1,16 @@
+﻿estudio,nodos,calidad,obligatorios_en_falta,pct_nodos_en_umbral,puntaje_no_obligatorios,cobertura_ponderada,cobertura_sin_pesos,clase_del_veredicto,afirmaciones_no_sostenidas
+EP-FC-01,29,Buena calidad,ninguno,96.6,67.6,76.9,77.6,D3,1
+EP-FC-02,29,No aceptable,B4,79.3,46.3,51.0,51.7,D3,2
+EP-FC-03,29,No aceptable,B4,69.0,39.4,46.8,46.6,D3,1
+EP-FC-04,29,Buena calidad,ninguno,86.2,59.0,75.0,67.2,D1,0
+EP-FC-06,29,Buena calidad,ninguno,93.1,66.5,76.3,72.4,D1,1
+EP-FC-07,29,No aceptable,B4,69.0,42.6,55.2,50.0,D3,1
+EP-FC-08,29,No aceptable,B4,79.3,53.2,55.2,51.7,D3,1
+EP-FC-09,29,Aceptable,ninguno,82.8,45.7,57.1,55.2,D3,1
+EP-FC-11,29,No aceptable,B4,65.5,43.1,49.0,44.8,D3,1
+EP-FC-12,29,No aceptable,B4 C1,48.3,27.7,33.1,31.0,abort_logic,2
+EP-FC-13,29,Buena calidad,ninguno,93.1,63.8,68.2,63.8,D3,1
+EP-FC-14,29,No aceptable,B4,58.6,29.8,47.4,43.1,D3,1
+EP-FC-15,29,No aceptable,B4,58.6,33.0,46.1,43.1,D3,1
+EP-FC-16,29,Buena calidad,ninguno,96.6,58.0,67.9,63.8,D1,1
+EP-FC-17,29,Buena calidad,ninguno,96.6,77.1,86.0,79.3,D1,0

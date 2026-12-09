@@ -1,0 +1,135 @@
+%%{init: {'theme': 'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial'}}}%%
+graph TB
+
+  Def["Nivel 1: Definición del Entorno"]
+
+  subgraph N1["Nivel 1 — Entorno Experimental"]
+
+    Def --> Lang["Lenguajes de Programación"]
+    Def --> Vuln["Vulnerabilidad de seguridad"]
+    Def --> Stack["Stack / Contexto experimental"]
+    Def --> Formato["Formato del artefacto"]
+
+    Lang --> J["Java"]
+    Lang --> CC["C / C++"]
+    Lang --> Sol["Solidity"]
+    Lang --> Py["Python"]
+    Lang --> JS["JavaScript"]
+    Lang --> PH["PHP"]
+    Lang --> WA["WebAssembly"]
+
+    J --> JD4J["Defects4J · EP-04,08,10,12,37"]
+    J --> JV4J["Vul4J · EP-14,15,16,19,33"]
+    J --> JVJB["VJBench · EP-14,19"]
+    J --> JHE["HumanEval / MBPP / APPS · EP-28"]
+    J --> JPREC["PreciseBugs · EP-21"]
+    J --> JOTHER["GitBug-Java · InferredBugs · SVEN\nQuixBugs · SPECK · Flink/Solr\n(EP-05,08,11,13,33,37)"]
+
+    CC --> CBV["Big-Vul · EP-12,15,39,42,45,50,55,56"]
+    CC --> CCVE["CVEFixes · EP-12,15,16,18,39,42,45,50,56"]
+    CC --> CEXT["ExtractFix · EP-14,40,52"]
+    CC --> CJUL["Juliet / SARD · EP-07,49,51"]
+    CC --> CPROP["Datasets propios (CVE/OSS/NVD)\nEP-01,09,22,25,41,55"]
+
+    Sol --> SCODE["Code4Rena · EP-02,44"]
+    Sol --> SSOL["SmartBugs / ESC / ReentrancyStudy · EP-53,57"]
+
+    Py  --> PPYT["FixMe · RepairLlama · RepoBugs · EP-36,48"]
+    JS  --> JSDAT["TFix · Alibaba · CWE-Top25-JS · EP-12,23,31,46"]
+    PH  --> PHAPP["12 apps web OSS · EP-35"]
+    WA  --> WWASM["20 módulos Wasm · EP-20"]
+
+    Vuln --> VA["Sin tipo reportado"]
+    Vuln --> VB["Validación de entrada / inyección"]
+    Vuln --> VC["Buffer overflow / memoria / punteros"]
+    Vuln --> VD["Control de acceso / autenticación"]
+    Vuln --> VE["Gestión de recursos / concurrencia"]
+    Vuln --> VF["Exposición de info / config. insegura"]
+    Vuln --> VG["Hardware / plataforma específica"]
+
+    Stack --> ST1["Vulnerabilidades reales en smart contracts"]
+    Stack --> ST2["Proyectos reales"]
+    Stack --> ST3["Bugs históricos Java con tests y parches"]
+    Stack --> ST4["Proyectos propios"]
+    Stack --> ST5["Origen no indicado"]
+    Stack --> ST6["Aplicaciones web"]
+    Stack --> ST7["Proyectos Android"]
+
+    Formato --> FM1["Snippet"]
+    Formato --> FM2["Archivo"]
+    Formato --> FM3["Proyecto ejecutable"]
+    Formato --> FM4["Repositorio real"]
+
+    J   --> CONC["El lenguaje condiciona el benchmark"]
+    CC  --> CONC
+    Sol --> CONC
+    Py  --> CONC
+    JS  --> CONC
+    PH  --> CONC
+    WA  --> CONC
+
+  end
+
+  subgraph N2["Nivel 2 — Benchmark"]
+    Def2["Nivel 2: Selección del benchmark"]
+    CONC --> Def2
+    Def2 --> Bench["Benchmark"]
+    Bench --> Comp["Composición del benchmark"]
+    Comp --> BN1["Complejidad"]
+    Comp --> BN2["Distribución por CWE/CVE"]
+    Comp --> BN3["Balance entre clases"]
+  end
+
+  subgraph N3["Nivel 3 — Oráculos"]
+    Def3["Nivel 3: Oráculos y herramientas de validación"]
+    Bench --> Def3
+    Def --> |"Lenguaje, vulnerabilidad y stack\ncondicionan los oráculos posibles"| Def3
+    Def3 --> Oracle["Oráculo"]
+    Oracle --> O1["Test suites (ejecución)\nEP-4,6,8,10,11,12,14,16,19,21,\n22,23,28,32,33,37,38,40,47,50,54"]
+    Oracle --> O2["Ground truth / Exact Match\nEP-5,9,13,15,18,30,34,36,39,42,45,46,49"]
+    Oracle --> O3["Revisión manual / humana\nEP-8,9,12,13,16,19,23,27,31,\n33,38,41,43,48,55,56"]
+    Oracle --> O4["Compilación (build success)\nEP-2,11,14,19,22,44,51"]
+    Oracle --> O5["Análisis estático / seguridad\nEP-11,22,24,27,38,52,57"]
+    Oracle --> O6["Exploit / comportamiento observable\nEP-20,24,35,53"]
+    Oracle --> O7["LLM como oráculo · EP-1,2,44"]
+    Oracle --> O8["Etiquetas / clasificación · EP-22,38"]
+    Oracle --> O9["Sin oráculo claro · EP-3,7,17,25,26,29"]
+  end
+
+  subgraph N4["Nivel 4 — Semántica de éxito"]
+    Def4["Nivel 4: Semántica de éxito"]
+    O1 --> Def4
+    O2 --> Def4
+    O3 --> Def4
+    O4 --> Def4
+    O5 --> Def4
+    O6 --> Def4
+    O7 --> Def4
+    O8 --> Def4
+    O9 --> Def4
+    Formato --> |"El formato del artefacto\ncondiciona la definición de éxito"| Def4
+    Def4 --> RepV["Reparación verificable de la vulnerabilidad"]
+    RepV --> Pp["Plausible Patch"]
+    RepV --> Cp["Correct Patch"]
+    RepV --> Op["Overfitted Patch · EP-19"]
+  end
+
+  subgraph N5["Nivel 5 — Métricas"]
+    Def5["Nivel 5: Familias de métricas de evaluación"]
+    Pp --> Def5
+    Cp --> Def5
+    Op --> Def5
+    Def5 --> M1["Similitud de código"]
+    Def5 --> M2["Evaluación cualitativa"]
+    Def5 --> M3["Eficiencia y esfuerzo"]
+    Def5 --> M4["Compilación y aplicabilidad"]
+    Def5 --> M5["APR basadas en tests"]
+    Def5 --> M6["top-k y ranking"]
+  end
+
+  style CONC fill:#e3f2fd,stroke:#1e88e5,stroke-width:3px,font-weight:bold
+  style N1 fill:#FFF3E0,stroke:#FB8C00,stroke-width:3px
+  style N2 fill:#FBE9E7,stroke:#E64A19,stroke-width:3px
+  style N3 fill:#FFF8E1,stroke:#F9A825,stroke-width:3px
+  style N4 fill:#FCE4EC,stroke:#D81B60,stroke-width:3px
+  style N5 fill:#F3E5F5,stroke:#8E24AA,stroke-width:3px

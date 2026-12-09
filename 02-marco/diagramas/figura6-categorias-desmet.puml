@@ -1,0 +1,165 @@
+@startuml figura6-categorias-desmet-avr-en
+' Generado por 03_Marco-operativo/desmet/figura_categorias.py. No se edita a mano.
+' Para enviar a revista: comentar la linea 'title' (ver pie-de-figuras.md).
+' title Figure 6. Importance of each framework node according to DESMET
+hide stereotype
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam PackageBorderColor #78909C
+skinparam PackageBackgroundColor #FAFAFA
+skinparam PackageFontSize 11
+skinparam ranksep 18
+skinparam nodesep 30
+skinparam rectangle {
+  BackgroundColor<<AM>> #E8F5E9
+  FontColor<<AM>> #000000
+  BorderColor<<AM>> #2E7D32
+  BorderThickness<<AM>> 1
+  BackgroundColor<<AHD>> #E8F5E9
+  FontColor<<AHD>> #000000
+  BorderColor<<AHD>> #2E7D32
+  BorderThickness<<AHD>> 1
+  BackgroundColor<<AD>> #E8F5E9
+  FontColor<<AD>> #000000
+  BorderColor<<AD>> #2E7D32
+  BorderThickness<<AD>> 1
+  BackgroundColor<<AN>> #E8F5E9
+  FontColor<<AN>> #000000
+  BorderColor<<AN>> #2E7D32
+  BorderThickness<<AN>> 1
+  BackgroundColor<<BM>> #E3F2FD
+  FontColor<<BM>> #000000
+  BorderColor<<BM>> #1565C0
+  BorderThickness<<BM>> 1
+  BackgroundColor<<BHD>> #E3F2FD
+  FontColor<<BHD>> #000000
+  BorderColor<<BHD>> #1565C0
+  BorderThickness<<BHD>> 1
+  BackgroundColor<<BD>> #E3F2FD
+  FontColor<<BD>> #000000
+  BorderColor<<BD>> #1565C0
+  BorderThickness<<BD>> 1
+  BackgroundColor<<BN>> #E3F2FD
+  FontColor<<BN>> #000000
+  BorderColor<<BN>> #1565C0
+  BorderThickness<<BN>> 1
+  BackgroundColor<<CM>> #FFF3E0
+  FontColor<<CM>> #000000
+  BorderColor<<CM>> #E65100
+  BorderThickness<<CM>> 1
+  BackgroundColor<<CHD>> #FFF3E0
+  FontColor<<CHD>> #000000
+  BorderColor<<CHD>> #E65100
+  BorderThickness<<CHD>> 1
+  BackgroundColor<<CD>> #FFF3E0
+  FontColor<<CD>> #000000
+  BorderColor<<CD>> #E65100
+  BorderThickness<<CD>> 1
+  BackgroundColor<<CN>> #FFF3E0
+  FontColor<<CN>> #000000
+  BorderColor<<CN>> #E65100
+  BorderThickness<<CN>> 1
+  BackgroundColor<<DM>> #FCE4EC
+  FontColor<<DM>> #000000
+  BorderColor<<DM>> #880E4F
+  BorderThickness<<DM>> 1
+  BackgroundColor<<DHD>> #FCE4EC
+  FontColor<<DHD>> #000000
+  BorderColor<<DHD>> #880E4F
+  BorderThickness<<DHD>> 1
+  BackgroundColor<<DD>> #FCE4EC
+  FontColor<<DD>> #000000
+  BorderColor<<DD>> #880E4F
+  BorderThickness<<DD>> 1
+  BackgroundColor<<DN>> #FCE4EC
+  FontColor<<DN>> #000000
+  BorderColor<<DN>> #880E4F
+  BorderThickness<<DN>> 1
+  BackgroundColor<<EM>> #F3E5F5
+  FontColor<<EM>> #000000
+  BorderColor<<EM>> #4A148C
+  BorderThickness<<EM>> 1
+  BackgroundColor<<EHD>> #F3E5F5
+  FontColor<<EHD>> #000000
+  BorderColor<<EHD>> #4A148C
+  BorderThickness<<EHD>> 1
+  BackgroundColor<<ED>> #F3E5F5
+  FontColor<<ED>> #000000
+  BorderColor<<ED>> #4A148C
+  BorderThickness<<ED>> 1
+  BackgroundColor<<EN>> #F3E5F5
+  FontColor<<EN>> #000000
+  BorderColor<<EN>> #4A148C
+  BorderThickness<<EN>> 1
+}
+top to bottom direction
+
+package "A · Environment\nWhat code is repaired, and under what conditions?" as PA #FAFAFA;line:2E7D32 {
+  rectangle "Language (A1)\n<size:9>Nice to have · 1</size>" <<AN>> as A1
+  rectangle "Target vulnerability (A2)\n<size:9>Highly desirable · 6</size>" <<AHD>> as A2
+  rectangle "System type (A3)\n<size:9>Nice to have · 1</size>" <<AN>> as A3
+  rectangle "Technical context (A4)\n<size:9>Highly desirable · 6</size>" <<AHD>> as A4
+  rectangle "Input condition\nof the method (A5)\n<size:9>Highly desirable · 6</size>" <<AHD>> as A5
+  A1 -[hidden]down- A2
+  A2 -[hidden]down- A3
+  A3 -[hidden]down- A4
+  A4 -[hidden]down- A5
+}
+package "B · Benchmark\nWhich cases is the evaluation run on?" as PB #FAFAFA;line:1565C0 {
+  rectangle "Benchmark nature (B1)\n<size:9>Mandatory · 10</size>" <<BM>> as B1
+  rectangle "Methodological curation (B2)\n<size:9>Mandatory · 10</size>" <<BM>> as B2
+  rectangle "Granularity (B3)\n<size:9>Mandatory · 10</size>" <<BM>> as B3
+  rectangle "Executability (B4)\n<size:9>Mandatory · 10</size>" <<BM>> as B4
+  rectangle "Identification\nand traceability (B5)\n<size:9>Mandatory · 10</size>" <<BM>> as B5
+  rectangle "Composition (B6)\n<size:9>Desirable · 3</size>" <<BD>> as B6
+  rectangle "Exposure\nand memorization (B7)\n<size:9>Highly desirable · 6</size>" <<BHD>> as B7
+  B1 -[hidden]down- B2
+  B2 -[hidden]down- B3
+  B3 -[hidden]down- B4
+  B4 -[hidden]down- B5
+  B5 -[hidden]down- B6
+  B6 -[hidden]down- B7
+}
+package "C · Oracles\nHow is it decided whether a patch works?" as PC #FAFAFA;line:E65100 {
+  rectangle "Selected oracle (C1)\n<size:9>Mandatory · 10</size>" <<CM>> as C1
+  rectangle "Dynamic oracle (C2)\n<size:9>Desirable · 3</size>" <<CD>> as C2
+  rectangle "Static oracle (C3)\n<size:9>Desirable · 3</size>" <<CD>> as C3
+  rectangle "Reference oracle (C4)\n<size:9>Desirable · 3</size>" <<CD>> as C4
+  rectangle "Composite oracle (C5)\n<size:9>Desirable · 3</size>" <<CD>> as C5
+  rectangle "Coverage, scope\nand traceability (C6)\n<size:9>Highly desirable · 6</size>" <<CHD>> as C6
+  C1 -[hidden]down- C2
+  C2 -[hidden]down- C3
+  C3 -[hidden]down- C4
+  C4 -[hidden]down- C5
+  C5 -[hidden]down- C6
+}
+package "D · Success semantics\nWhat can be claimed about the patch\nwith that evidence?" as PD #FAFAFA;line:880E4F {
+  rectangle "Experimental invariant (INV)\n<size:9>Highly desirable · 6</size>" <<DHD>> as INV
+  rectangle "Verifiable repair (D1)\n<size:9>Highly desirable · 6</size>" <<DHD>> as D1
+  rectangle "Functional and security\nnon-regression (D2)\n<size:9>Highly desirable · 6</size>" <<DHD>> as D2
+  rectangle "Security\nplausibility (D3)\n<size:9>Desirable · 3</size>" <<DD>> as D3
+  rectangle "Security correctness (D4)\n<size:9>Desirable · 3</size>" <<DD>> as D4
+  INV -[hidden]down- D1
+  D1 -[hidden]down- D2
+  D2 -[hidden]down- D3
+  D3 -[hidden]down- D4
+}
+package "E · Metrics\nWhich figure is reported, and how?" as PE #FAFAFA;line:4A148C {
+  rectangle "Compilation or application (E1)\n<size:9>Nice to have · 1</size>" <<EN>> as E1
+  rectangle "Similarity to reference (E2)\n<size:9>Nice to have · 1</size>" <<EN>> as E2
+  rectangle "Strict correctness (E3)\n<size:9>Desirable · 3</size>" <<ED>> as E3
+  rectangle "Arbitral review (E4)\n<size:9>Highly desirable · 6</size>" <<EHD>> as E4
+  rectangle "Cost (E5)\n<size:9>Highly desirable · 6</size>" <<EHD>> as E5
+  rectangle "Top-k and ranking (E6)\n<size:9>Highly desirable · 6</size>" <<EHD>> as E6
+  E1 -[hidden]down- E2
+  E2 -[hidden]down- E3
+  E3 -[hidden]down- E4
+  E4 -[hidden]down- E5
+  E5 -[hidden]down- E6
+}
+A1 -[hidden]right- B1
+B1 -[hidden]right- C1
+C1 -[hidden]right- INV
+INV -[hidden]right- E1
+
+@enduml

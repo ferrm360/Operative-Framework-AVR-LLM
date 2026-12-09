@@ -1,0 +1,59 @@
+@startuml figura1-arquitectura-avr-en
+' Version en ingles para el articulo (2026-12-09); el titulo va comentado (pie en el texto). El pie de figura va
+' en el cuerpo del articulo, no dentro de la imagen (ver pie-de-figuras.md).
+' title Figure 1. Architecture of the AVR framework: decision levels and cross-cutting controls
+hide stereotype
+
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowFontSize 10
+skinparam ArrowColor #37474F
+skinparam PackageBorderColor #78909C
+skinparam PackageBackgroundColor #FAFAFA
+
+skinparam rectangle {
+  BackgroundColor<<entorno>>     #E8F5E9
+  BorderColor<<entorno>>         #2E7D32
+  BackgroundColor<<benchmark>>   #E3F2FD
+  BorderColor<<benchmark>>       #1565C0
+  BackgroundColor<<oraculo>>     #FFF3E0
+  BorderColor<<oraculo>>         #E65100
+  BackgroundColor<<semantica>>   #FCE4EC
+  BorderColor<<semantica>>       #880E4F
+  BackgroundColor<<metrica>>     #F3E5F5
+  BorderColor<<metrica>>         #4A148C
+  BackgroundColor<<control>>     #ECEFF1
+  BorderColor<<control>>         #546E7A
+}
+
+top to bottom direction
+
+' Flujo principal: columna vertical A→B→C→D→E
+rectangle "A  Environment"    <<entorno>>   as A
+rectangle "B  Benchmark"  <<benchmark>> as B
+rectangle "C  Oracles"   <<oraculo>>   as C
+rectangle "D  Success semantics"  <<semantica>> as D
+rectangle "E  Metrics"   <<metrica>>   as E
+
+A --> B : restricts\ncomparable benchmarks
+B --> C : restricts viable\noracles
+C --> D : provides evidence\nfor the verdict
+D --> E : defines the\nreportable metric
+
+' Controles transversales: una flecha representativa por control.
+' Las propagaciones específicas (B, C, D, E por control)
+' se detallan en las figuras 2 a 5.
+package "Cross-cutting controls" <<control>> {
+  rectangle "Reproducibility"           <<control>> as CR
+  rectangle "Traceability"               <<control>> as CT
+  rectangle "Arbitral review"                  <<control>> as CA
+  rectangle "Exposure /\nmemorization" <<control>> as CC
+}
+
+CR --> A : fixes the environment\nand input condition (A1-A5)
+CT --> C : requires documenting coverage,\nscope and traceability (C6)
+CA --> D : arbitrates oracle\nconflicts
+CC --> B : classifies exposure\nand memorization (B7)
+
+
+@enduml

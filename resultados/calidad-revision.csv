@@ -1,0 +1,42 @@
+﻿estudio,nodos,calidad,obligatorios_en_falta,pct_nodos_en_umbral,puntaje_no_obligatorios,cobertura_ponderada,cobertura_sin_pesos,clase_del_veredicto,afirmaciones_no_sostenidas
+EP-01,29,No aceptable,B4,72.4,48.9,59.1,55.2,D3,0
+EP-02,29,Aceptable,ninguno,69.0,34.6,43.8,39.7,D3,1
+EP-03,29,No aceptable,B4,58.6,34.0,43.5,41.4,D3,1
+EP-04,29,Aceptable,ninguno,89.7,48.9,62.3,58.6,D3,1
+EP-05,29,Aceptable,ninguno,82.8,47.9,61.7,58.6,D3,2
+EP-06,29,Buena calidad,ninguno,96.6,77.7,83.1,79.3,D1,0
+EP-07,29,Aceptable,ninguno,86.2,53.2,68.2,62.1,D3,1
+EP-08,29,Buena calidad,ninguno,89.7,69.7,81.5,72.4,D1,0
+EP-09,12,Buena calidad,ninguno,91.7,72.4,83.5,79.2,no aplica,0
+EP-10,29,Buena calidad,ninguno,89.7,61.7,73.4,69.0,D3,1
+EP-11,29,Buena calidad,ninguno,96.6,76.1,82.1,79.3,D1,0
+EP-12,29,Buena calidad,ninguno,86.2,60.6,66.2,63.8,D1,0
+EP-13,12,Buena calidad,ninguno,100.0,72.4,77.2,75.0,no aplica,0
+EP-14,29,Buena calidad,ninguno,93.1,81.4,85.4,79.3,D3,0
+EP-15,29,Buena calidad,ninguno,96.6,70.7,78.9,74.1,D1,0
+EP-16,12,No aceptable,B4,83.3,62.1,73.4,70.8,no aplica,0
+EP-17,12,No aceptable,B4,91.7,72.4,70.9,70.8,no aplica,0
+EP-18,29,Aceptable,ninguno,82.8,52.7,64.6,58.6,D3,0
+EP-19,12,No aceptable,B4,75.0,41.4,65.8,62.5,no aplica,0
+EP-20,29,No aceptable,B4,65.5,39.9,47.1,41.4,D3,1
+EP-21,29,Buena calidad,ninguno,86.2,63.3,77.6,74.1,D1,0
+EP-22,29,Buena calidad,ninguno,86.2,69.1,77.9,70.7,D3,1
+EP-23,29,Aceptable,ninguno,86.2,52.1,64.3,60.3,D1,0
+EP-24,29,No aceptable,B4,65.5,46.8,57.8,51.7,D3,0
+EP-25,29,No aceptable,B5,79.3,54.8,59.4,58.6,abort_data,1
+EP-26,29,No aceptable,B4,65.5,39.4,53.2,48.3,D3,1
+EP-27,29,Aceptable,ninguno,82.8,52.1,57.8,51.7,D3,0
+EP-28,29,No aceptable,B1 B4 B5,41.4,28.7,30.5,25.9,abort_data,1
+EP-29,29,No aceptable,B4,62.1,37.8,49.0,46.6,D3,0
+EP-30,29,No aceptable,B4,55.2,25.0,38.0,36.2,D3,0
+EP-31,29,Aceptable,ninguno,89.7,51.1,63.6,62.1,D3,1
+EP-32,29,Buena calidad,ninguno,89.7,64.9,72.1,69.0,D3,1
+EP-33,29,Buena calidad,ninguno,86.2,61.2,66.6,65.5,D3,0
+EP-34,29,No aceptable,B4,58.6,38.8,49.7,44.8,D3,1
+EP-35,29,Buena calidad,ninguno,86.2,59.6,65.6,63.8,D3,0
+EP-36,29,Aceptable,ninguno,75.9,39.9,53.6,48.3,D3,1
+EP-37,29,Buena calidad,ninguno,100.0,83.0,89.6,86.2,D1,0
+EP-38,29,Buena calidad,ninguno,100.0,70.2,78.6,75.9,D1,1
+EP-39,29,Aceptable,ninguno,79.3,52.7,67.9,62.1,D3,1
+EP-40,12,No aceptable,B4,83.3,62.1,67.1,66.7,no aplica,0
+EP-41,29,No aceptable,B4,69.0,38.8,46.4,44.8,D3,1
